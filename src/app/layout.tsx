@@ -21,7 +21,9 @@ const notoSansSC = Noto_Sans_SC({
 });
 
 export const metadata: Metadata = {
-  title: "Frank MBTI · 从 MBTI 到荣格八维",
+  title: "Frankie MBTI · 从 MBTI 到荣格八维",
+  manifest: "/site.webmanifest",
+  icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
   description:
     "通过 MBTI 代码逐步推导认知功能栈，理解性格类型背后的思维运作机制。",
 };

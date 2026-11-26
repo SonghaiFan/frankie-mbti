@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { MBTITest } from "@/components/mbti-test";
-import { FrankMark } from "@/components/frank-mark";
+import { FrankieMark } from "@/components/frankie-mark";
 import { useMBTIStore } from "@/store/mbti-store";
 import { motion } from "motion/react";
 
@@ -49,11 +49,12 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            aria-label="Frank MBTI · 首页"
+            aria-label="Frankie MBTI · 首页"
             className="group flex shrink-0 items-center gap-2 sm:gap-2.5 transition-opacity duration-150 hover:opacity-60"
           >
-            <FrankMark className="h-6 w-auto text-ink sm:h-7" />
+            <FrankieMark className="h-6 w-auto text-ink sm:h-7" />
             <span className="eyebrow !text-ink text-[0.625rem] sm:text-[0.6875rem]">MBTI</span>
+            <img src="/frankie-mbti-symbol.svg" alt="" aria-hidden="true" className="h-5 w-5" />
           </Link>
           {dbStats?.connected && (
             <span
