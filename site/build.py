@@ -37,7 +37,7 @@ def build(repo,out):
 <section class="section claims"><div><h2>{H(c['claims_title'])}</h2><p class="lead">{H(c['claims'])}</p><p class="small">{H(c['claims_note'])}</p></div><img src="{pre}media/claims-current.png" width="1468" height="1247" alt="{H(c['captions'][3])}" loading="lazy"></section>
 <section class="section" id="use"><h2>{H(c['workflow_title'])}</h2><ol class="steps">{''.join('<li><h3>'+H(a)+'</h3><p>'+H(b)+'</p></li>' for a,b in c['steps'])}</ol></section>
 <section class="section" id="screens"><h2>{H(c['gallery_title'])}</h2><div class="gallery">{gallery}</div></section>
-<section class="section runtime" id="start"><div><h2>{H(c['start_title'])}</h2><p>{H(c['runtime'])}</p><details><summary>{'可选咨询与数据' if zh else 'Optional consultation & data'}</summary><p>{H(c['ai'])}</p></details><p class="small">{H(c['limits'])}</p></div><div><h3>{H(c['local'])}</h3><pre><code>npm ci\nnpm run dev</code></pre><p>{H(c['local_note'])}</p><a href="https://github.com/{cfg['repository']}/blob/main/site/GUIDE.md">{H(c['guide'])} ↗</a></div></section></main>
+<section class="section runtime" id="start"><div><h2>{H(c['start_title'])}</h2><p>{H(c['runtime'])}</p><details><summary>{'可选咨询与数据' if zh else 'Optional consultation & data'}</summary><p>{H(c['ai'])}</p></details><p class="small">{H(c['limits'])}</p></div></section></main>
 <footer class="shell"><img src="{pre}media/signature.svg" width="86" height="36" alt="Frankie"><span>{H(c['footer'])}</span><a href="https://github.com/{cfg['repository']}">{H(c['source'])} ↗</a></footer><script id="profile-data" type="application/json">{j}</script><script src="{pre}demo.js" defer></script></body></html>'''
   (dest/'index.html').write_text(page)
  print(out)

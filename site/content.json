@@ -90,9 +90,6 @@
     "runtime": "Profiles, groups, functions, pairings and the index use bundled data. They do not require an account or an AI key. Claims can use Neo4j, with the bundled collection as a server fallback.",
     "ai": "Consult has type-exploration and discussion modes. The current implementation can send conversation history to a server-side Gemini model, optionally using a key entered in Settings. Without a configured key, it uses a limited rule-based collection lookup. A custom key and model choice can be retained in this browser; use only a device you trust.",
     "limits": "Use the profiles as prompts for reflection and discussion. This independent app is not an official MBTI assessment, a diagnosis, or a way to determine someone’s ability or romantic suitability. The live app’s interface and collection are currently Chinese.",
-    "local": "Run locally",
-    "local_note": "Next.js serves the app and API routes. Core browsing works without graph or model credentials. Graph configuration and optional AI setup are documented in the repository.",
-    "guide": "Asset & content update guide",
     "source": "Source code",
     "footer": "A Frankie project by Songhai Fan"
   },
@@ -187,9 +184,6 @@
     "runtime": "类型、组别、功能、配对与一览表使用内置数据，不需要账号或 AI key。“观点”可读取 Neo4j，也能在服务端回退到内置资料。",
     "ai": "咨询分为探索类型与讨论问题两种模式。当前实现可以把对话历史发送给服务端 Gemini 模型，也能使用在设置中填写的 key。未配置 key 时，会使用有限的规则式资料检索。自填 key 与模型选择可能保存在当前浏览器，请在自己信任的设备上使用。",
     "limits": "把档案作为自我观察与交流的起点。这是独立应用，不是官方 MBTI 测评、诊断工具，也不能决定一个人的能力或恋爱适配程度。当前在线应用与资料主要使用中文。",
-    "local": "本地运行",
-    "local_note": "Next.js 同时提供界面与 API 路由。核心浏览无需图数据库或模型凭据；可选图谱与 AI 配置见仓库说明。",
-    "guide": "素材与内容更新指南",
     "source": "源代码",
     "footer": "Songhai Fan 的 Frankie 系列项目"
   }

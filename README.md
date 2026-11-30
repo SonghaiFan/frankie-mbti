@@ -4,41 +4,60 @@
 
 <p align="center">把四维偏好、认知功能和类型关系放在一起，探索 16 种人格的不同读法。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-mbti/">Introduction / 项目介绍</a> · <a href="https://frank-mbti.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-mbti/">Introduction / 项目介绍</a> · <a href="https://frank-mbti.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-mbti/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie MBTI — actual application interface"></p>
 
-## What it does / 可以做什么
+## Quick Start / 本地运行
 
-- Switch the four preferences and explore type profiles, function stacks and key traits.<br>切换四维偏好，查看类型档案、功能栈与关键特征。
-- Browse groups, dominant functions, pairings and the type overview.<br>浏览组别、主导功能、配对关系和类型一览表。
-- Read perspectives by source and context, or try optional AI consultation.<br>按来源与情境阅读观点，或进入可选的 AI 咨询。
+Requires Node.js 20+ and npm. Core type browsing reads local data with no environment variables. Optional `.env.local` variables enable Neo4j claims storage (`NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE`; falls back to local seeds if unset) and server-side Gemini consultation (`GEMINI_API_KEY`, `GEMINI_MODEL`).
 
-## Run locally / 本地运行
+需要 Node.js 20+ 与 npm。基础类型浏览直接读取本地数据，无需环境变量。如需连接 Neo4j 观点图谱（未配置时自动回退到本地种子）或服务端 Gemini 咨询，可在 `.env.local` 中配置可选变量：`NEO4J_URI`、`NEO4J_USERNAME`、`NEO4J_PASSWORD`、`NEO4J_DATABASE`、`GEMINI_API_KEY`、`GEMINI_MODEL`。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-mbti.git
+cd frankie-mbti
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Next.js. Core type pages read local data; optional Neo4j and Gemini configuration is documented in `.env.example` and the project guide.
+## Architecture & Structure / 技术栈与目录结构
 
-打开 Next.js 输出的地址。基础类型页面读取本地数据；Neo4j 和 Gemini 的可选配置见 `.env.example` 与项目指南。
+Built with **Next.js 15** (App Router + Turbopack), **React 19**, **TypeScript**, **Tailwind CSS 4**, **Zustand**, **Motion**, **OGL**, **Neo4j** (`neo4j-driver`), and **Google GenAI SDK** (`@google/genai`).
 
-## Before you start / 开始之前
+基于 **Next.js 15**（App Router + Turbopack）、**React 19**、**TypeScript**、**Tailwind CSS 4**、**Zustand**、**Motion**、**OGL**、**Neo4j**（`neo4j-driver`）与 **Google GenAI SDK**（`@google/genai`）构建。
 
-Core type data and perspective data are maintained separately. Core pages do not require a database. The perspectives page uses Neo4j and falls back to local seeds when it is unavailable. Graph maintenance commands and data structures are in the project guide.
+- `src/app/` — Next.js pages and API routes (`/api/mbti/agent`, `/api/mbti/claims`, `/api/mbti/status`)<br>Next.js 页面路由与后端 API 接口
+- `src/data/` — Bundled 16-type profiles (`src/data/core/`) and local seed claims (`src/data/claims/`)<br>内置 16 型基础档案与本地观点种子数据
+- `src/services/` & `src/lib/` — Claims query service, Gemini consultation service, and Neo4j driver wrapper<br>观点检索服务、Gemini 咨询服务与 Neo4j 连接封装
+- `src/components/` & `src/store/` — UI components and Zustand client state<br>界面组件与 Zustand 状态管理
+- `scripts/graph/` — Neo4j migration, dry-run check, and verification scripts<br>Neo4j 图谱迁移、预检查与数据校验脚本
+- `docs/` — [Project guide](docs/guide.md) and branding assets<br>[项目指南](docs/guide.md)与视觉素材说明
 
-类型基础数据与观点数据分开维护。基础页面不依赖数据库；观点页使用 Neo4j，并在不可用时回退到本地种子。图谱维护命令和数据结构见项目指南。
+## Development & Testing / 开发与测试
 
-## For developers / 开发说明
+| Command / 命令 | Description / 说明 |
+| --- | --- |
+| `npm run dev` | Start Next.js dev server with Turbopack / 启动 Next.js Turbopack 开发服务器 |
+| `npm run lint` | Run ESLint (`next lint`) / 运行代码规范检查 |
+| `npm run build` | Build production bundle (`next build`) / 构建生产版本 |
+| `npm start` | Start built production server / 启动生产服务 |
+| `npm run graph:check` | Dry-run Neo4j graph migration (`scripts/graph/migrate.mts --dry-run`) / 预检查图谱迁移 |
+| `npm run graph:migrate` | Apply graph migration to Neo4j / 执行 Neo4j 图谱迁移 |
+| `npm run graph:verify` | Verify Neo4j graph data integrity / 校验 Neo4j 图谱数据 |
+| `npm run graph:reset` | Reset Neo4j graph data / 重置 Neo4j 图谱数据 |
 
-```sh
-npm run graph:check
-npm run build
-```
+## Contributing / 参与贡献
 
-[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
+1. Fork the repo and create a branch from `main`.<br>Fork 本仓库并从 `main` 创建功能或修复分支。
+2. Run `npm run lint` and `npm run build` (plus `npm run graph:check` when editing claims data).<br>运行 `npm run lint` 与 `npm run build` 验证（涉及观点数据时一并运行 `npm run graph:check`）。
+3. Open a Pull Request summarizing your changes and test results.<br>提交 Pull Request，说明改动内容与验证结果。
+
+## License / 许可证
+
+No open-source license file is currently included in this repository. Please open an issue or contact the author before redistributing code or data.
+
+本仓库暂未包含独立的开源许可证文件；如需在外部项目中使用或再分发代码与数据，请先通过 Issue 或联系作者确认授权。
 
 ---
 
