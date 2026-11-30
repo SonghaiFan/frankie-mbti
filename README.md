@@ -2,17 +2,19 @@
 
 <p align="center"><b>Explore 16 personality types through preferences, cognitive functions and relationships between types.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-mbti/">Introduction</a> · <a href="https://frank-mbti.vercel.app">Open app</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">把四维偏好、认知功能和类型关系放在一起，探索 16 种人格的不同读法。</p>
+
+<p align="center"><a href="https://songhaifan.github.io/frankie-mbti/">Introduction / 项目介绍</a> · <a href="https://frank-mbti.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 使用指南</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie MBTI — actual application interface"></p>
 
-## What it does
+## What it does / 可以做什么
 
-- Switch the four preferences and explore type profiles, function stacks and key traits.
-- Browse groups, dominant functions, pairings and the type overview.
-- Read perspectives by source and context, or try optional AI consultation.
+- Switch the four preferences and explore type profiles, function stacks and key traits.<br>切换四维偏好，查看类型档案、功能栈与关键特征。
+- Browse groups, dominant functions, pairings and the type overview.<br>浏览组别、主导功能、配对关系和类型一览表。
+- Read perspectives by source and context, or try optional AI consultation.<br>按来源与情境阅读观点，或进入可选的 AI 咨询。
 
-## Run locally
+## Run locally / 本地运行
 
 ```sh
 npm ci
@@ -21,18 +23,22 @@ npm run dev
 
 Open the URL printed by Next.js. Core type pages read local data; optional Neo4j and Gemini configuration is documented in `.env.example` and the project guide.
 
-## Before you start
+打开 Next.js 输出的地址。基础类型页面读取本地数据；Neo4j 和 Gemini 的可选配置见 `.env.example` 与项目指南。
+
+## Before you start / 开始之前
 
 Core type data and perspective data are maintained separately. Core pages do not require a database. The perspectives page uses Neo4j and falls back to local seeds when it is unavailable. Graph maintenance commands and data structures are in the project guide.
 
-## For developers
+类型基础数据与观点数据分开维护。基础页面不依赖数据库；观点页使用 Neo4j，并在不可用时回退到本地种子。图谱维护命令和数据结构见项目指南。
+
+## For developers / 开发说明
 
 ```sh
 npm run graph:check
 npm run build
 ```
 
-[Project guide (中文)](docs/guide.md) · [Artwork](docs/readme/README.md)
+[Project guide / 项目指南](docs/guide.md) · [Artwork / 视觉素材](docs/readme/README.md)
 
 ---
 
