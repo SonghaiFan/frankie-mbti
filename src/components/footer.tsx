@@ -82,7 +82,7 @@ export function Footer() {
 
             {/* Right: Author & Copyright (Easter egg hidden, triggered via double-clicking footer) */}
             <div className="flex items-center gap-3 sm:gap-5 text-ink-soft">
-              <a href="https://github.com/SonghaiFan" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} style={{ fontSize: 13, letterSpacing: "normal", textTransform: "none", whiteSpace: "nowrap", padding: "4px", color: "inherit" }}>songhai fan/范松海</a>
+              <a href="https://github.com/SonghaiFan" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="py-1 text-sm hover:underline">范松海</a>
               <span className="text-ink-ghost font-mono text-[0.625rem]">
                 © {new Date().getFullYear()}
               </span>
