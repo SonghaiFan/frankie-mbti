@@ -83,7 +83,7 @@ export function Footer() {
             {/* Right: Author & Copyright (Easter egg hidden, triggered via double-clicking footer) */}
             <div className="flex items-center gap-3 sm:gap-5 text-ink-soft">
               <a
-                href="https://songhaifan.github.io/frankie-mbti/" aria-label="About Frankie MBTI"
+                href="https://github.com/SonghaiFan" aria-label="Made by Songhai Fan"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}

@@ -4,7 +4,7 @@
 
 <p align="center">把四维偏好、认知功能和类型关系放在一起，探索 16 种人格的不同读法。</p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-mbti/">Introduction / 项目介绍</a> · <a href="https://frank-mbti.vercel.app">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-mbti/issues">Issues</a></p>
+<p align="center"><a href="https://frank-mbti.vercel.app">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-mbti/issues">Issues</a></p>
 
 <p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie MBTI — actual application interface"></p>
 
@@ -20,6 +20,14 @@ cd frankie-mbti
 npm ci
 npm run dev
 ```
+
+## Reading a claim / 怎样读一条观察
+
+Open a type and explore its claims by context or function. For example, record `c004-01` links an observation about the FJ group to friendship, social situations, source 004 and the Fe function. Group observations can appear alongside those about a single type.
+
+每条观察都保留对象、语境与来源。例如，阅读某个 FJ 类型时，也能看到针对 FJ 群体的记录。类型资料随应用提供；查询可从 Neo4j 读取，并在图数据库不可用时使用内置记录。
+
+[Example record / 示例记录](src/data/claims/batch-001.json) · [Claim schema / 数据结构](src/data/claims/index.ts)
 
 ## Architecture & Structure / 技术栈与目录结构
 
