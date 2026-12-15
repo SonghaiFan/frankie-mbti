@@ -6,7 +6,29 @@
 
 <p align="center"><a href="https://mbti.songhai.site">Open app / 打开应用</a> · <a href="docs/guide.md">Guide / 指南</a> · <a href="https://github.com/SonghaiFan/frankie-mbti/issues">Issues</a></p>
 
-<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie MBTI — actual application interface"></p>
+<p align="center"><img src="docs/readme/assets/demo.gif" width="760" alt="Frankie MBTI — interactive preference switches, function stacks, and pairing demo"></p>
+
+## Reading a claim / 怎样读一条观察
+
+Switch any of the four preference pairs (**E/I**, **S/N**, **T/F**, **J/P**) to open a type and explore sixteen personalities from four angles:
+
+拨动四组偏好（**E/I**、**S/N**、**T/F**、**J/P**）进入对应档案，从四个视角探索十六种性格类型：
+
+- **Groups / 四大组别**：Browse the four color families (**NT**, **NF**, **SJ**, **SP**) with original character artwork and jump directly into full profiles. / 按 **NT、NF、SJ、SP** 四个颜色家族与原创角色插画浏览完整档案。
+- **Cognitive functions / 认知功能**：Inspect dominant-to-inferior stacks (such as `Fi → Ne → Si → Te`) or filter types by dominant function. / 查看从主导到劣势的功能栈（如 `Fi → Ne → Si → Te`），或按主导功能筛选类型。
+- **Pairing / 类型配对**：Spin two type reels side by side to see how two function stacks complement or challenge each other. / 并排转动两个类型转轮，查看两组认知功能如何互补或碰撞。
+- **Perspectives & claims / 情境观点**：Filter observations by type, function, or context (work, friendship, growth). Each record preserves target, context, and source—for example, `c004-01` links an observation about the FJ group to friendship, source `004`, and `Fe`. Queries read from Neo4j when configured and fall back to bundled local records otherwise. / 每条观察都保留对象、语境与来源（如阅读某个 FJ 类型时也能看到面向 FJ 群体的记录），支持按类型与情境筛选；已配置 Neo4j 时从图谱读取，否则回退内置记录。
+
+### Screenshots / 界面截图
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/assets/profile-current.png" alt="ENFP profile with four-dimension breakdown and dominant function"><br>Type profile / 完整档案与四维解析</td>
+    <td width="50%"><img src="docs/readme/assets/pairing-current.png" alt="Side-by-side type reels and pairing analysis"><br>Type pairing / 双类型转轮与配对解读</td>
+  </tr>
+</table>
+
+[Example record / 示例记录](src/data/claims/batch-001.json) · [Claim schema / 数据结构](src/data/claims/index.ts)
 
 ## Quick Start / 本地运行
 
@@ -20,26 +42,6 @@ cd frankie-mbti
 npm ci
 npm run dev
 ```
-
-## Reading a claim / 怎样读一条观察
-
-Switch any of the four preference pairs (**E/I**, **S/N**, **T/F**, **J/P**) to open a type and explore sixteen personalities from four angles:
-
-拨动四组偏好（**E/I**、**S/N**、**T/F**、**J/P**）进入对应档案，从四个视角探索十六种性格类型：
-
-- **Groups / 四大组别**：Browse the four color families (**NT**, **NF**, **SJ**, **SP**) with original character artwork and jump directly into full profiles. / 按 **NT、NF、SJ、SP** 四个颜色家族与原创角色插画浏览完整档案。
-- **Cognitive functions / 认知功能**：Inspect dominant-to-inferior stacks (such as `Fi → Ne → Si → Te`) or filter types by dominant function. / 查看从主导到劣势的功能栈（如 `Fi → Ne → Si → Te`），或按主导功能筛选类型。
-- **Pairing / 类型配对**：Spin two type reels side by side to see how two function stacks complement or challenge each other. / 并排转动两个类型转轮，查看两组认知功能如何互补或碰撞。
-- **Perspectives & claims / 情境观点**：Filter observations by type, function, or context (work, friendship, growth). Each record preserves target, context, and source—for example, `c004-01` links an observation about the FJ group to friendship, source `004`, and `Fe`. Queries read from Neo4j when configured and fall back to bundled local records otherwise. / 每条观察都保留对象、语境与来源（如阅读某个 FJ 类型时也能看到面向 FJ 群体的记录），支持按类型与情境筛选；已配置 Neo4j 时从图谱读取，否则回退内置记录。
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/readme/assets/profile-current.png" alt="ENFP profile with four-dimension breakdown and dominant function / ENFP 完整档案与四维解析"></td>
-    <td width="50%"><img src="docs/readme/assets/pairing-current.png" alt="Side-by-side type reels and pairing analysis / 双类型转轮与配对解读"></td>
-  </tr>
-</table>
-
-[Example record / 示例记录](src/data/claims/batch-001.json) · [Claim schema / 数据结构](src/data/claims/index.ts)
 
 ## Architecture & Structure / 技术栈与目录结构
 

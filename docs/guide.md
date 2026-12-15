@@ -100,7 +100,6 @@ npm run graph:verify         # 打印节点/关系统计与完整性检查
 npm run build
 ```
 
-Banner sources and update instructions: [README artwork](readme/README.md).
 
 ## License
 
